@@ -1,0 +1,7 @@
+name: JumpAndRun
+version: '${version}'
+
+main: de.alex_mhr.jumpAndRun.JumpAndRun
+api-version: '26.1.2'
+load: POSTWORLD
+depend: [CommandAPI]
