@@ -1,7 +1,9 @@
 package de.alex_mhr.jumpAndRun.ItemFunktion
 
+import de.alex_mhr.jumpAndRun.Actionbar.Timer
 import de.alex_mhr.jumpAndRun.JARFuktionen.CheckpointLoc
 import de.alex_mhr.jumpAndRun.JARFuktionen.Startlocation
+import de.alex_mhr.jumpAndRun.JARFuktionen.activeCheckpoint
 import de.alex_mhr.jumpAndRun.JARFuktionen.playerLocation
 import org.bukkit.Location
 import org.bukkit.Material
@@ -27,8 +29,12 @@ class BettFunktion: Listener {
             ) {
                 player.inventory.clear()
                 player.teleportAsync(loc)
-                CheckpointLoc.clear()
-                Startlocation.clear()
+                CheckpointLoc.remove(player.uniqueId)
+                Startlocation.remove(player.uniqueId)
+                activeCheckpoint.remove(player.uniqueId)
+                Respawn.remove(player.uniqueId)
+
+                Timer.stopTimer(player)
             }
         }
 

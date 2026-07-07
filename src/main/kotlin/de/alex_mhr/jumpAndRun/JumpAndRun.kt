@@ -6,7 +6,7 @@ class JumpAndRun : JavaPlugin() {
 
     override fun onEnable() {
         // Plugin startup logic
-        CommandManager().registerCommand()
+        CommandManager().registerCommand(this)
         ListenerManager(this).register()
     }
 
